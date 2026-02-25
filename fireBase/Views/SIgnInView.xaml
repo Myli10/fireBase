@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="fireBase.Views.SIgnInView"
+             Title="SIgnInView">
+    <Grid>
+        <VerticalStackLayout>
+            <!-- אימייל -->
+            <Border
+Padding="10"
+Stroke="#ccc"
+StrokeShape="RoundRectangle 8"
+StrokeThickness="1">
+
+                <Entry
+    Text="{Binding UserEmail}"
+    Keyboard="Email"
+    FontSize="18"
+    Placeholder="Email"
+    TextColor="Wheat"
+    ReturnType="Go"/>
+            </Border>
+
+            <!-- סיסמה -->
+            <Border
+Stroke="#ccc"
+StrokeShape="RoundRectangle 8"
+StrokeThickness="1">
+
+                <Grid
+    Padding="10"
+    ColumnDefinitions="*,Auto"
+    VerticalOptions="Center">
+
+                    <Entry
+        Text="{Binding UserPassword}"
+        BackgroundColor="Transparent"
+        FontSize="18"
+        IsPassword="{Binding EntryAsPassword}"
+        Placeholder="password"
+        TextColor="Wheat"
+        VerticalOptions="Center"/>
+
+
+                </Grid>
+            </Border>
+
+            <!-- כפתור כניסה -->
+            <Button
+        Text="Sign In"
+        CornerRadius="8"
+        FontSize="18"
+        HeightRequest="50"
+        TextColor="White"
+        Command="{Binding SignInCommand}"
+       />
+
+            <Label
+        Margin="20"
+        Text="{Binding ErrorMessage}"
+        TextColor="red"
+        FontSize="20"
+        />
+
+
+        </VerticalStackLayout>
+        <!--  מסך טעינה  -->
+        <Grid
+            HorizontalOptions="Fill"
+            IsVisible="{Binding IsBusy}"
+            VerticalOptions="Fill">
+
+            <!--  מסך טעינה  -->
+            <Grid
+                HorizontalOptions="Fill"
+                IsVisible="{Binding IsBusy}"
+                VerticalOptions="Fill">
+
+                <BoxView
+                    BackgroundColor="LightBlue"
+                    HorizontalOptions="Fill"
+                    Opacity="0.7"
+                    VerticalOptions="Fill" />
+
+                <ActivityIndicator
+                    IsRunning="True"
+                    WidthRequest="100"
+                    Color="Beige" />
+            </Grid>
+    </Grid>
+    
+</ContentPage>
